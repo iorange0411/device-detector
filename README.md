@@ -21,7 +21,7 @@
 ## 安装
 
 ```bash
-npm install device-detector
+npm install @h2orange/device-detector
 ```
 
 ## 使用方法
@@ -29,7 +29,7 @@ npm install device-detector
 ### ESM / CommonJS（任何框架均可）
 
 ```typescript
-import { DeviceDetector, createDetector } from 'device-detector'
+import { DeviceDetector, createDetector } from '@h2orange/device-detector'
 
 const info = DeviceDetector.getInfo()
 console.log(info)
@@ -46,7 +46,7 @@ detector.on('deviceChanged', (next) => {
 ### `<script>` 直接引入（UMD）
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/device-detector/dist/device-detector.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@h2orange/device-detector/dist/device-detector.umd.min.js"></script>
 <script>
   const DeviceDetector = window.DeviceDetector
   const info = DeviceDetector.getInfo()

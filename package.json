@@ -1,7 +1,8 @@
 {
-  "name": "device-detector",
-  "version": "1.0.0",
-  "description": "A framework-agnostic web plugin for detecting device information",
+  "name": "@h2orange/device-detector",
+  "version": "1.0.1",
+  "description": "Device detector for web (ESM/CJS/UMD) with TypeScript types。获取设备信息（操作系统、设备类型、浏览器、屏幕信息、网络在线状态）。",
+  "type": "module",
   "main": "dist/device-detector.cjs.min.js",
   "module": "dist/device-detector.es.min.js",
   "unpkg": "dist/device-detector.umd.min.js",
@@ -17,8 +18,14 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "sideEffects": false,
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc && vite build",
