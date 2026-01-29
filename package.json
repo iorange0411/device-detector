@@ -1,6 +1,6 @@
 {
   "name": "@h2orange/device-detector",
-  "version": "1.0.1",
+  "version": "1.0.0",
   "description": "Device detector for web (ESM/CJS/UMD) with TypeScript types。获取设备信息（操作系统、设备类型、浏览器、屏幕信息、网络在线状态）。",
   "type": "module",
   "main": "dist/device-detector.cjs.min.cjs",
