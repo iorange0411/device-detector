@@ -1,178 +1,90 @@
-# Vue Device Info
+# Device Detector
 
-一个用于检测设备信息的工具库，支持 Vue2 和 Vue3。
+一个纯 JavaScript/TypeScript 的网页端设备信息检测插件，不依赖任何前端框架运行时，可在 Vue / React / Angular / 原生 HTML/JS 中直接使用。
 
 ## 功能特点
 
-- 检测设备类型（移动设备、平板、桌面）
-- 检测具体设备型号（iPhone、iPad、iPod、Android 手机、Android 平板）
-- 检测操作系统信息（iOS、Android、Windows、Mac、Linux）
-- 检测浏览器信息（Chrome、Firefox、Safari、Edge、IE、Opera、QQ浏览器、UC浏览器）
-- 检测微信环境（微信浏览器、微信小程序）
-- 检测其他小程序环境（支付宝、百度、头条、QQ、京东）
-- TypeScript 支持
+- 设备信息检测：操作系统、设备类型、浏览器、屏幕信息、网络在线状态
+- 通用模块产物：ESM / CommonJS / UMD（支持 `<script>` 直接引入）
+- 全局统一入口：`window.DeviceDetector`
+- 支持配置检测规则与事件监听（可选）
+- TypeScript 类型声明
+
+本仓库仍保留了旧版 `getDeviceInfo()`（legacy）API，便于平滑迁移。
 
 ## 安装
 
 ```bash
-npm install vue-device-info
+npm install device-detector
 ```
 
 ## 使用方法
 
-### 基本使用
+### ESM / CommonJS（任何框架均可）
 
 ```typescript
-import { getDeviceInfo } from 'vue-device-info'
+import { DeviceDetector, createDetector } from 'device-detector'
 
-const deviceInfo = getDeviceInfo()
-console.log(deviceInfo)
+const info = DeviceDetector.getInfo()
+console.log(info)
+
+const detector = createDetector({
+  listen: true
+})
+
+detector.on('deviceChanged', (next) => {
+  console.log('device changed', next)
+})
 ```
 
-### Vue 组件中使用
+### `<script>` 直接引入（UMD）
 
-```vue
-<template>
-  <div>
-    <p>设备类型: {{ deviceInfo.deviceType }}</p>
-    <p>操作系统: {{ deviceInfo.os }}</p>
-    <p>浏览器: {{ deviceInfo.browser }}</p>
-    <p>小程序环境: {{ deviceInfo.miniProgramType }}</p>
-  </div>
-</template>
-
+```html
+<script src="https://cdn.jsdelivr.net/npm/device-detector/dist/device-detector.umd.min.js"></script>
 <script>
-import { getDeviceInfo } from 'vue-device-info'
-
-export default {
-  data() {
-    return {
-      deviceInfo: getDeviceInfo()
-    }
-  }
-}
+  const DeviceDetector = window.DeviceDetector
+  const info = DeviceDetector.getInfo()
+  console.log(info)
+  const detector = DeviceDetector.init({ listen: true })
+  detector.on('deviceChanged', (next) => console.log(next))
 </script>
 ```
 
-### Vue3 Composition API 中使用
+### React / Vue / Angular 的使用方式
 
-```vue
-<template>
-  <div>
-    <p>设备类型: {{ deviceInfo.deviceType }}</p>
-    <p>操作系统: {{ deviceInfo.os }}</p>
-    <p>浏览器: {{ deviceInfo.browser }}</p>
-    <p>小程序环境: {{ deviceInfo.miniProgramType }}</p>
-  </div>
-</template>
-
-<script setup>
-import { computed } from 'vue'
-import { getDeviceInfo } from 'vue-device-info'
-
-const deviceInfo = computed(()=>getDeviceInfo())
-</script>
-```
+核心原则是：把它当作“普通 JS 库”使用即可，不需要框架适配层。
 
 ## 设备信息对象
 
-设备信息对象包含以下属性：
+`getInfo()` / `detect()` 返回结构化对象：
 
-### 设备类型
-- `isMobile`: 是否为移动设备
-- `isTablet`: 是否为平板设备
-- `isDesktop`: 是否为桌面设备
-- `deviceType`: 具体设备类型（'iPhone' | 'iPad' | 'iPod' | 'Android Phone' | 'Android Tablet' | 'desktop'）
-
-### 具体设备
-- `isIPhone`: 是否为 iPhone
-- `isIPad`: 是否为 iPad
-- `isIPod`: 是否为 iPod
-- `isAndroidPhone`: 是否为 Android 手机
-- `isAndroidTablet`: 是否为 Android 平板
-
-### 操作系统
-- `isIOS`: 是否为 iOS 设备
-- `isAndroid`: 是否为 Android 设备
-- `isWindows`: 是否为 Windows 系统
-- `isMac`: 是否为 Mac 系统
-- `isLinux`: 是否为 Linux 系统
-- `os`: 操作系统名称
-- `osVersion`: 操作系统版本
-
-### 浏览器
-- `isChrome`: 是否为 Chrome 浏览器
-- `isFirefox`: 是否为 Firefox 浏览器
-- `isSafari`: 是否为 Safari 浏览器
-- `isEdge`: 是否为 Edge 浏览器
-- `isIE`: 是否为 IE 浏览器
-- `isOpera`: 是否为 Opera 浏览器
-- `isQQ`: 是否为 QQ 浏览器
-- `isUC`: 是否为 UC 浏览器
-- `browser`: 浏览器名称
-- `browserVersion`: 浏览器版本
-
-### 小程序环境
-- `isMiniProgram`: 是否为小程序环境
-- `miniProgramType`: 小程序类型（'wechat' | 'alipay' | 'baidu' | 'toutiao' | 'qq' | 'jd' | 'none'）
-- `isWechat`: 是否为微信环境（包括微信浏览器和小程序）
-- `isWechatBrowser`: 是否为微信浏览器（不包括小程序）
-
-### 其他
-- `userAgent`: 完整的 User Agent 字符串
+```ts
+{
+  os: { name: 'iOS', version: '16.5' },
+  device: { type: 'mobile', model: 'iPhone' },
+  browser: { name: 'Safari', version: '16.5' },
+  screen: { width: 1170, height: 2532, pixelRatio: 3 },
+  network: { online: true, type: 'wifi' },
+  ua: '...',
+  userAgent: '...',
+  platform: '...'
+}
+```
 
 ## 使用示例
 
-### 判断设备类型
+### 判断设备类型 / 系统 / 浏览器
 ```typescript
-if (deviceInfo.isMobile) {
-  // 移动设备特定逻辑
-}
-
-if (deviceInfo.deviceType === 'iPhone') {
-  // iPhone 特定逻辑
-}
+const info = DeviceDetector.getInfo()
+if (info.device.type === 'mobile') {}
+if (info.os.name === 'iOS') {}
+if (info.browser.name === 'Safari') {}
 ```
 
-### 判断浏览器
-```typescript
-if (deviceInfo.isChrome) {
-  // Chrome 浏览器特定逻辑
-}
+## 兼容性
 
-if (deviceInfo.browser === 'Safari') {
-  // Safari 浏览器特定逻辑
-}
-```
-
-### 判断小程序环境
-```typescript
-if (deviceInfo.isMiniProgram) {
-  // 小程序通用逻辑
-}
-
-if (deviceInfo.miniProgramType === 'wechat') {
-  // 微信小程序特定逻辑
-}
-```
-
-### 判断微信环境
-```typescript
-// 判断是否在微信浏览器中
-if (deviceInfo.isWechatBrowser) {
-  // 微信浏览器特定逻辑
-}
-
-// 判断是否在微信小程序中
-if (deviceInfo.miniProgramType === 'wechat') {
-  // 微信小程序特定逻辑
-}
-
-// 判断是否在任何微信环境中
-if (deviceInfo.isWechat) {
-  // 微信环境通用逻辑
-}
-```
+- 支持浏览器：Chrome / Firefox / Safari / Edge（不依赖框架）
+- 网络类型字段：`navigator.connection` 在部分浏览器不可用，插件会回退到 `unknown`
 
 ## 许可证
 

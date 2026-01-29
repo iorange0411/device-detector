@@ -1,137 +1,94 @@
 <template>
   <div class="app">
-    <h1>设备信息调试页面</h1>
+    <h1>Device Detector 调试页面</h1>
 
-    <!-- 默认展示 -->
     <section class="section">
-      <h2>默认展示</h2>
-      <device-info />
+      <h2>概览</h2>
+      <div class="info-grid">
+        <div class="info-item">
+          <h3>设备</h3>
+          <ul>
+            <li>类型: {{ info.device.type }}</li>
+            <li>型号: {{ info.device.model }}</li>
+          </ul>
+        </div>
+
+        <div class="info-item">
+          <h3>系统</h3>
+          <ul>
+            <li>名称: {{ info.os.name }}</li>
+            <li>版本: {{ info.os.version }}</li>
+            <li>平台: {{ info.platform }}</li>
+          </ul>
+        </div>
+
+        <div class="info-item">
+          <h3>浏览器</h3>
+          <ul>
+            <li>名称: {{ info.browser.name }}</li>
+            <li>版本: {{ info.browser.version }}</li>
+          </ul>
+        </div>
+
+        <div class="info-item">
+          <h3>屏幕</h3>
+          <ul>
+            <li>宽: {{ info.screen.width }}</li>
+            <li>高: {{ info.screen.height }}</li>
+            <li>DPR: {{ info.screen.pixelRatio }}</li>
+          </ul>
+        </div>
+
+        <div class="info-item">
+          <h3>网络</h3>
+          <ul>
+            <li>在线: {{ info.network.online ? "是" : "否" }}</li>
+            <li>类型: {{ info.network.type }}</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
-    <!-- 详细信息展示 -->
     <section class="section">
-      <h2>详细信息</h2>
-      <device-info v-slot="{ deviceInfo }">
-        <div class="info-grid">
-          <div class="info-item">
-            <h3>设备类型</h3>
-            <ul>
-              <li>设备类型: {{ deviceInfo.deviceType }}</li>
-              <li>移动设备: {{ deviceInfo.isMobile ? "是" : "否" }}</li>
-              <li>平板设备: {{ deviceInfo.isTablet ? "是" : "否" }}</li>
-              <li>桌面设备: {{ deviceInfo.isDesktop ? "是" : "否" }}</li>
-              <li>微信环境: {{ deviceInfo.isWechat ? "是" : "否" }}</li>
-            </ul>
-          </div>
-
-          <div class="info-item">
-            <h3>具体设备</h3>
-            <ul>
-              <li>iPhone: {{ deviceInfo.isIPhone ? "是" : "否" }}</li>
-              <li>iPad: {{ deviceInfo.isIPad ? "是" : "否" }}</li>
-              <li>iPod: {{ deviceInfo.isIPod ? "是" : "否" }}</li>
-              <li>
-                Android 手机: {{ deviceInfo.isAndroidPhone ? "是" : "否" }}
-              </li>
-              <li>
-                Android 平板: {{ deviceInfo.isAndroidTablet ? "是" : "否" }}
-              </li>
-            </ul>
-          </div>
-
-          <div class="info-item">
-            <h3>操作系统</h3>
-            <ul>
-              <li>iOS: {{ deviceInfo.isIOS ? "是" : "否" }}</li>
-              <li>Android: {{ deviceInfo.isAndroid ? "是" : "否" }}</li>
-              <li>Windows: {{ deviceInfo.isWindows ? "是" : "否" }}</li>
-              <li>Mac: {{ deviceInfo.isMac ? "是" : "否" }}</li>
-              <li>Linux: {{ deviceInfo.isLinux ? "是" : "否" }}</li>
-            </ul>
-          </div>
-
-          <div class="info-item">
-            <h3>浏览器信息</h3>
-            <ul>
-              <li>浏览器: {{ deviceInfo.browser }}</li>
-              <li>版本: {{ deviceInfo.browserVersion }}</li>
-              <li>Chrome: {{ deviceInfo.isChrome ? "是" : "否" }}</li>
-              <li>Firefox: {{ deviceInfo.isFirefox ? "是" : "否" }}</li>
-              <li>Safari: {{ deviceInfo.isSafari ? "是" : "否" }}</li>
-              <li>Edge: {{ deviceInfo.isEdge ? "是" : "否" }}</li>
-              <li>IE: {{ deviceInfo.isIE ? "是" : "否" }}</li>
-              <li>Opera: {{ deviceInfo.isOpera ? "是" : "否" }}</li>
-              <li>QQ浏览器: {{ deviceInfo.isQQ ? "是" : "否" }}</li>
-              <li>UC浏览器: {{ deviceInfo.isUC ? "是" : "否" }}</li>
-            </ul>
-          </div>
-
-          <div class="info-item">
-            <h3>系统信息</h3>
-            <ul>
-              <li>操作系统: {{ deviceInfo.os }}</li>
-              <li>版本: {{ deviceInfo.osVersion }}</li>
-            </ul>
-          </div>
-
-          <div class="info-item">
-            <h3>小程序环境</h3>
-            <ul>
-              <li>是否小程序: {{ deviceInfo.isMiniProgram ? "是" : "否" }}</li>
-              <li>
-                小程序类型:
-                {{
-                  deviceInfo.miniProgramType === "wechat"
-                    ? "微信小程序"
-                    : deviceInfo.miniProgramType === "alipay"
-                    ? "支付宝小程序"
-                    : deviceInfo.miniProgramType === "baidu"
-                    ? "百度小程序"
-                    : deviceInfo.miniProgramType === "toutiao"
-                    ? "头条小程序"
-                    : deviceInfo.miniProgramType === "qq"
-                    ? "QQ小程序"
-                    : deviceInfo.miniProgramType === "jd"
-                    ? "京东小程序"
-                    : "非小程序环境"
-                }}
-              </li>
-            </ul>
-          </div>
-
-          <div class="info-item">
-            <h3>微信环境</h3>
-            <ul>
-              <li>微信浏览器: {{ deviceInfo.isWechatBrowser ? "是" : "否" }}</li>
-              <li>微信小程序: {{ deviceInfo.miniProgramType === "wechat" ? "是" : "否" }}</li>
-            </ul>
-          </div>
-        </div>
-      </device-info>
+      <h2>UA</h2>
+      <div class="user-agent">{{ info.ua }}</div>
     </section>
 
-    <!-- User Agent 信息 -->
     <section class="section">
-      <h2>User Agent</h2>
-      <device-info v-slot="{ deviceInfo }">
-        <div class="user-agent">
-          {{ deviceInfo.userAgent }}
-        </div>
-      </device-info>
+      <h2>原始数据</h2>
+      <pre class="json">{{ pretty }}</pre>
     </section>
   </div>
 </template>
 
-<script lang="ts">
-import { defineComponent } from "vue";
-import DeviceInfo from "./components/DeviceInfo.vue";
+<script setup lang="ts">
+import { computed, onBeforeUnmount, ref } from 'vue';
+import { createDetector, DeviceDetector } from './index';
 
-export default defineComponent({
-  name: "App",
-  components: {
-    DeviceInfo,
-  },
+const info = ref(DeviceDetector.getInfo());
+
+const detector = createDetector({
+  listen: true
 });
+
+const offChanged = detector.on('deviceChanged', (next) => {
+  info.value = next;
+});
+const offOnline = detector.on('online', (next) => {
+  info.value = next;
+});
+const offOffline = detector.on('offline', (next) => {
+  info.value = next;
+});
+
+onBeforeUnmount(() => {
+  offChanged();
+  offOnline();
+  offOffline();
+  detector.destroy();
+});
+
+const pretty = computed(() => JSON.stringify(info.value, null, 2));
 </script>
 
 <style>
@@ -207,5 +164,16 @@ h2 {
   font-family: monospace;
   font-size: 0.9rem;
   color: #666;
+}
+
+.json {
+  padding: 1rem;
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  overflow: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 0.85rem;
+  color: #666;
+  line-height: 1.35;
 }
 </style>

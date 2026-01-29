@@ -1,10 +1,20 @@
 {
-  "name": "vue-device-info",
+  "name": "device-detector",
   "version": "1.0.0",
-  "description": "A Vue component for detecting device information。Vue 项目判断设备信息组件",
-  "main": "dist/vue-device-info.umd.js",
-  "module": "dist/vue-device-info.es.js",
+  "description": "A framework-agnostic web plugin for detecting device information",
+  "main": "dist/device-detector.cjs.min.js",
+  "module": "dist/device-detector.es.min.js",
+  "unpkg": "dist/device-detector.umd.min.js",
+  "jsdelivr": "dist/device-detector.umd.min.js",
   "types": "dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/device-detector.es.min.js",
+      "require": "./dist/device-detector.cjs.min.js"
+    },
+    "./umd": "./dist/device-detector.umd.min.js"
+  },
   "files": [
     "dist",
     "README.md"
@@ -12,38 +22,38 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc && vite build",
+    "test": "vitest run",
     "preview": "vite preview",
     "prepublishOnly": "npm run build"
   },
   "keywords": [
-    "vue",
     "device",
     "detection",
-    "component",
-    "wechat",
-    "miniprogram",
-    "browser"
+    "user-agent",
+    "browser",
+    "os",
+    "plugin",
+    "framework-agnostic",
+    "umd"
   ],
   "author": "h2orange@foxmail.com",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/iorange0411/vue-device-info.git"
+    "url": "git+https://github.com/iorange0411/device-detector.git"
   },
   "bugs": {
-    "url": "https://github.com/iorange0411/vue-device-info/issues"
+    "url": "https://github.com/iorange0411/device-detector/issues"
   },
-  "homepage": "https://github.com/iorange0411/vue-device-info#readme",
+  "homepage": "https://github.com/iorange0411/device-detector#readme",
   "devDependencies": {
     "@vitejs/plugin-vue": "^4.5.0",
     "terser": "^5.39.2",
     "typescript": "^5.8.3",
     "vite": "^4.4.5",
     "vite-plugin-dts": "^4.5.4",
+    "vitest": "^2.1.9",
     "vue": "^3.3.4",
     "vue-tsc": "^2.2.10"
-  },
-  "peerDependencies": {
-    "vue": ">=2.0.0 || >=3.0.0"
   }
 }

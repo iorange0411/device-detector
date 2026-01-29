@@ -7,7 +7,8 @@ export default defineConfig({
   plugins: [
     vue(),
     dts({
-      include: ['src/**/*.ts'],
+      include: ['src/index.ts', 'src/plugin.ts', 'src/core/**/*.ts', 'src/utils/**/*.ts'],
+      exclude: ['src/**/*.test.ts', 'src/main.ts'],
       outDir: 'dist/types',
       beforeWriteFile: (filePath, content) => ({
         filePath: filePath.replace(/src\//, ''),
@@ -18,36 +19,17 @@ export default defineConfig({
   build: {
     lib: {
       entry: resolve(__dirname, 'src/index.ts'),
-      name: 'VueDeviceInfo',
-      fileName: (format) => `vue-device-info.${format}.js`
+      name: 'DeviceDetector',
+      formats: ['es', 'cjs', 'umd'],
+      fileName: (format) => `device-detector.${format}.min.js`
     },
     rollupOptions: {
-      external: ['vue'],
-      output: [
-        {
-          format: 'es',
-          dir: 'dist',
-          entryFileNames: 'vue-device-info.es.js',
-          preserveModules: true,
-          preserveModulesRoot: 'src'
-        },
-        {
-          format: 'cjs',
-          dir: 'dist',
-          entryFileNames: 'vue-device-info.cjs.js'
-        },
-        {
-          format: 'umd',
-          dir: 'dist',
-          entryFileNames: 'vue-device-info.umd.js',
-          name: 'VueDeviceInfo',
-          globals: {
-            vue: 'Vue'
-          }
-        }
-      ]
+      external: [],
+      output: {
+        exports: 'named'
+      }
     },
-    sourcemap: true,
+    sourcemap: false,
     minify: 'terser',
     terserOptions: {
       compress: {
