@@ -19,7 +19,7 @@ jobs:
 
       - name: Verify tag matches package version
         if: startsWith(github.ref, 'refs/tags/')
-        run: node -e "const v=require('./package.json').version; const tag=process.env.GITHUB_REF_NAME; if(tag!==`v${v}`){ console.error(`Tag ${tag} != v${v}`); process.exit(1); } console.log(`Tag ${tag} matches v${v}`);"
+        run: node -e "const v=require('./package.json').version; const tag=process.env.GITHUB_REF_NAME; const expected='v'+v; if(tag!==expected){ console.error('Tag '+tag+' != '+expected); process.exit(1); } console.log('Tag '+tag+' matches '+expected);"
 
       - run: npm ci
       - run: npm test
