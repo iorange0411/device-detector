@@ -21,7 +21,11 @@ export default defineConfig({
       entry: resolve(__dirname, 'src/index.ts'),
       name: 'DeviceDetector',
       formats: ['es', 'cjs', 'umd'],
-      fileName: (format) => `device-detector.${format}.min.js`
+      fileName: (format) => {
+        if (format === 'cjs') return 'device-detector.cjs.min.cjs'
+        if (format === 'es') return 'device-detector.es.min.js'
+        return 'device-detector.umd.min.js'
+      }
     },
     rollupOptions: {
       external: [],

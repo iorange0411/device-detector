@@ -39,7 +39,7 @@
 
 发布成功后，可用：
 
-- `npm view <包名> version --registry https://registry.npmjs.org/`
+- `npm view @h2orange/device-detector version --registry https://registry.npmjs.org/`
 
 ## 常见失败与处理
 
