@@ -27,11 +27,14 @@
     "prepublishOnly": "npm run build"
   },
   "keywords": [
+    "device-detector",
     "device",
     "detection",
     "user-agent",
     "browser",
     "os",
+    "mobile",
+    "tablet",
     "plugin",
     "framework-agnostic",
     "umd"

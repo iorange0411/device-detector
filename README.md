@@ -2,6 +2,12 @@
 
 一个纯 JavaScript/TypeScript 的网页端设备信息检测插件，不依赖任何前端框架运行时，可在 Vue / React / Angular / 原生 HTML/JS 中直接使用。
 
+## GitHub 仓库 About 建议
+
+- Description：Device detector for web (ESM/CJS/UMD) with TypeScript types
+- Website：README 或 Demo 地址（例如 GitHub Pages / Vercel 预览）
+- Topics：device-detector、user-agent、browser-detection、os-detection、typescript、umd、vite
+
 ## 功能特点
 
 - 设备信息检测：操作系统、设备类型、浏览器、屏幕信息、网络在线状态
